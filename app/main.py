@@ -6,6 +6,7 @@ app = FastAPI(
     title="AI Resume Screener",
     description="AI-powered Resume Screening using RAG and LLMs.",
     version="1.0.0",
+    
 )
 
 app.include_router(

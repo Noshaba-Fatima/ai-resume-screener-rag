@@ -1,9 +1,6 @@
 from pydantic import BaseModel
+from app.schemas.evaluation import ResumeEvaluation
 
 
 class ScreeningResponse(BaseModel):
-    """
-    Response schema for candidate screening.
-    """
-
-    evaluation: str
+    evaluation: ResumeEvaluation
