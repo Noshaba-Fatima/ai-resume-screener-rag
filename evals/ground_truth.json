@@ -1,0 +1,172 @@
+{
+  "resume_1.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "pandas",
+      "python",
+      "sql"
+    ]
+  },
+  "resume_10.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "fine-tuning",
+      "nlp",
+      "rag"
+    ]
+  },
+  "resume_11.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "fine-tuning",
+      "nlp"
+    ]
+  },
+  "resume_12.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "fine-tuning",
+      "nlp",
+      "rag"
+    ]
+  },
+  "resume_13.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_14.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_15.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_16.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_17.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_18.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_19.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_2.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "sql"
+    ]
+  },
+  "resume_20.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_21.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_22.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_23.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_24.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_25.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_26.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_27.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_28.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_29.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_3.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "sql"
+    ]
+  },
+  "resume_30.pdf": {
+    "grade": 0,
+    "matched_keywords": []
+  },
+  "resume_4.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "sql"
+    ]
+  },
+  "resume_5.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "pandas",
+      "python",
+      "sql"
+    ]
+  },
+  "resume_6.pdf": {
+    "grade": 1,
+    "matched_keywords": [
+      "python",
+      "scikit-learn"
+    ]
+  },
+  "resume_7.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "fine-tuning",
+      "nlp"
+    ]
+  },
+  "resume_8.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "huggingface",
+      "langchain",
+      "pytorch",
+      "rag",
+      "tensorflow"
+    ]
+  },
+  "resume_9.pdf": {
+    "grade": 2,
+    "matched_keywords": [
+      "faiss",
+      "huggingface",
+      "langchain",
+      "nlp",
+      "pytorch",
+      "rag",
+      "tensorflow"
+    ]
+  }
+}

@@ -31,7 +31,9 @@ By grounding AI-generated responses in actual resume content, the system aims to
 - **Job Description Matching:** Identify resume information relevant to specific job requirements.
 - **RAG Pipeline:** Combine semantic retrieval with LLM-based generation to produce context-aware assessments.
 - **Candidate Evaluation:** Generate structured evaluations based on retrieved resume evidence.
-- **Retrieval Optimization:** Support retrieval refinement through reranking and relevance-based filtering.
+- **Cross-Encoder Reranking:** Improve candidate relevance by refining the ordering of retrieved results.
+- **Relevance Filtering:** Apply relevance-based filtering to improve retrieval quality.
+- **Automated Evaluation:** Benchmark retrieval, ranking, and LLM grounding using a graded resume dataset.
 - **REST API:** Expose application functionality through FastAPI.
 - **Containerization:** Support reproducible application deployment using Docker.
 
@@ -49,7 +51,7 @@ The application follows a modular Retrieval-Augmented Generation architecture.
                 Text Extraction
                        |
                        v
-                Text Cleaning
+                 Text Cleaning
                        |
                        v
                Document Chunking
@@ -61,19 +63,19 @@ The application follows a modular Retrieval-Augmented Generation architecture.
                 FAISS Vector Store
                        |
                        v
-              Semantic Retrieval
+                Semantic Retrieval
                        |
                        v
-               Context Reranking
+                Context Reranking
                        |
                        v
-                Prompt Assembly
+                 Prompt Assembly
                        |
                        v
-                 LLM Inference
+                  LLM Inference
                        |
                        v
-             Candidate Assessment
+               Candidate Assessment
 ```
 
 ### Architecture Components
@@ -89,20 +91,60 @@ The application follows a modular Retrieval-Augmented Generation architecture.
 | Reranker | Refines retrieved results based on relevance. |
 | Prompt Manager | Constructs context-aware prompts for the LLM. |
 | LLM Pipeline | Generates candidate assessments using retrieved context. |
-| Evaluator | Supports assessment of retrieval and screening quality. |
+| Evaluator | Evaluates retrieval and screening quality. |
 
 ## RAG Workflow
 
-1. **Input:** Provide a candidate resume and the corresponding job description.
-2. **Document Loading:** Extract textual content from the resume.
+1. **Input:** Provide candidate resumes and the corresponding job description.
+2. **Document Loading:** Extract textual content from resume documents.
 3. **Preprocessing:** Clean and normalize the extracted information.
 4. **Chunking:** Divide resume content into manageable text segments.
 5. **Embedding Generation:** Convert text chunks into semantic embeddings.
 6. **Indexing:** Store embeddings in the FAISS vector store.
 7. **Retrieval:** Retrieve resume segments relevant to job requirements.
-8. **Context Refinement:** Refine retrieved information before passing it to the language model.
+8. **Context Refinement:** Rerank and filter retrieved information before passing it to the language model.
 9. **Generation:** Provide the retrieved context and job requirements to the LLM.
-10. **Assessment:** Generate a structured candidate evaluation grounded in the available resume information.
+10. **Assessment:** Generate a structured candidate evaluation grounded in the available resume evidence.
+
+## Evaluation & Benchmarking
+
+To measure retrieval effectiveness, ranking quality, and LLM grounding, the project includes an automated evaluation harness located in `evals/`.
+
+The evaluation suite uses `evals/run_evals.py` and a graded dataset of **30 resumes**, categorized into:
+
+- 6 Strong AI/ML candidates
+- 6 Partially relevant technical candidates
+- 18 Weak or irrelevant candidates
+
+The benchmark evaluates the retrieval pipeline, Cross-Encoder reranking performance, and the faithfulness of LLM-generated assessments.
+
+### Benchmark Results
+
+| Stage | Metric | Score | What It Measures |
+|---|---|---:|---|
+| FAISS Retrieval (`all-MiniLM-L6-v2`) | Recall@10 | **100.00%** | Retrieval of all strong-fit candidates within the top 10 results. |
+| FAISS Retrieval (`all-MiniLM-L6-v2`) | Recall@15 | **100.00%** | Retrieval of all strong-fit candidates within the top 15 results. |
+| Pre-Rerank Ordering | NDCG@6 | **0.8501** | Ranking quality of the top 6 candidates before reranking. |
+| Cross-Encoder Reranker (`ms-marco-MiniLM-L-6-v2`) | NDCG@6 | **0.9281** | Improved top-6 candidate ordering. |
+| Cross-Encoder Reranker (`ms-marco-MiniLM-L-6-v2`) | NDCG@12 | **0.9930** | Ranking quality across the top 12 candidates. |
+| LLM Evaluator (LLM-as-a-Judge Audit) | Faithfulness | **100% (3/3)** | No hallucinated skills or ungrounded confirmed claims in the audited samples. |
+
+### Key Observations
+
+- FAISS retrieval achieved 100% Recall@10 and Recall@15 on the benchmark dataset.
+- Cross-Encoder reranking improved NDCG@6 from 0.8501 to 0.9281, representing approximately **9.2% relative improvement**.
+- NDCG@12 reached 0.9930 after reranking.
+- The LLM grounding audit achieved 100% faithfulness across the three evaluated samples.
+
+These results indicate improved ranking quality and promising grounding performance on the benchmark dataset. They should be interpreted within the scope of the dataset and evaluation sample size rather than as guarantees of performance on unseen resumes.
+
+### Running the Evaluation Suite
+
+From the project root directory, execute:
+
+```bash
+python -m evals.run_evals
+```
 
 ## Technology Stack
 
@@ -114,6 +156,7 @@ The application follows a modular Retrieval-Augmented Generation architecture.
 | Sentence Transformers | Text embedding generation |
 | FAISS | Vector indexing and similarity search |
 | Hugging Face | Embedding model ecosystem |
+| Cross-Encoder | Retrieval result reranking |
 | Groq | LLM inference |
 | Docker | Application containerization |
 | Docker Compose | Container orchestration |
@@ -134,6 +177,9 @@ ai-resume-screener-rag/
 │   ├── reranker.py
 │   ├── pipeline.py
 │   └── evaluator.py
+│
+├── evals/
+│   └── run_evals.py
 │
 ├── tests/
 ├── uploads/
@@ -200,7 +246,7 @@ Keep API credentials and sensitive candidate information out of version control.
 
 ### 5. Run the Application
 
-Start the FastAPI server using the configured application entry point.
+Start the FastAPI server:
 
 ```bash
 uvicorn app.main:app --reload
@@ -234,6 +280,7 @@ docker compose down
 - Human review is necessary before making recruitment decisions.
 - Candidate documents and personal information must be handled securely.
 - The system should be assessed for potential bias before deployment in real recruitment workflows.
+- Benchmark results are specific to the evaluated dataset and should not be interpreted as universal performance guarantees.
 
 ## Author
 
